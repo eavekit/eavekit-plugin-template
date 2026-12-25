@@ -4,5 +4,5 @@ export const examplePlugin = ({ menus = [] } = {}) => ({ name: 'example', protoc
 // host.api 见协议第 10 节
 export const createExample = (host) => ({
   list: async () => (await host.api.get('/example')).rows,
-  add: (text) => host.api.post(`/example?text=${encodeURIComponent(text)}`)
+  add: (text) => host.api.post('/example', { text })
 })

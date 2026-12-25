@@ -1,7 +1,7 @@
 """示例插件：记几条短便签。声明和接线放这里，表在 store.py，做事的函数在 service.py。"""
 
 from eavekit import Permission, Plugin, Setting, Task
-from fastapi import APIRouter
+from fastapi import APIRouter, Body
 
 from . import service, store
 
@@ -29,7 +29,7 @@ class Example(Plugin):
             return {"rows": service.rows(db)}
 
         @api.post("")
-        def add(text: str, me=host.user("example:edit"), db=host.db()):
+        def add(text: str = Body(embed=True), me=host.user("example:edit"), db=host.db()):
             new = service.add(db, me.id, text, host.setting("example_max"))
             db.commit()
             return {"id": new}

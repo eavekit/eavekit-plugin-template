@@ -1,0 +1,25 @@
+# 只给模板自己用：改名以后还能不能测过。rename.py 会把这个文件一起删掉。
+name: rename
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: pyproject.toml }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: python rename.py find_time 找时间
+      - run: |
+          pip install -q vendor/*.whl
+          pip install -q --find-links vendor -e '.[dev]' ruff
+      - run: ruff check . && pytest -q
+      - run: node --test
+        working-directory: web

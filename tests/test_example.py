@@ -5,21 +5,21 @@ from eavekit_example import service
 
 
 def test_write_and_read(client):
-    assert client.post("/example", params={"text": "一"}).status_code == 200
+    assert client.post("/example", json={"text": "一"}).status_code == 200
     assert [r["text"] for r in client.get("/example").json()["rows"]] == ["一"]
 
 
-@pytest.mark.parametrize("method,path,perm", [("GET", "/example", None), ("POST", "/example?text=x", "example:edit")])
+@pytest.mark.parametrize("method,path,perm", [("GET", "/example", None), ("POST", "/example", "example:edit")])
 def test_who_may(client, method, path, perm):
     del client.headers["x-can"]
-    assert client.request(method, path).status_code == 401
-    assert client.request(method, path, headers={"x-can": ""}).status_code == (403 if perm else 200)
+    assert client.request(method, path, json={"text": "x"}).status_code == 401
+    assert client.request(method, path, json={"text": "x"}, headers={"x-can": ""}).status_code == (403 if perm else 200)
 
 
 def test_full(client, site):
     site.stored["example_max"] = "1"
-    client.post("/example", params={"text": "一"})
-    got = client.post("/example", params={"text": "二"})
+    client.post("/example", json={"text": "一"})
+    got = client.post("/example", json={"text": "二"})
     assert got.status_code == 409 and "最多 1 条" in got.json()["detail"]
 
 

@@ -11,18 +11,25 @@ from pathlib import Path
 name, title = sys.argv[1:3]
 if not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", name) or name == "example":
     sys.exit("短名只用小写字母、数字和下划线，不能还叫 example")
+if name in ("site", "approvals", "project", "monitor", "menu", "file"):
+    sys.exit(f"{name} 是留给站点或公用的，换一个")
 kind, dash = "".join(p.title() for p in name.split("_")), name.replace("_", "-")
 root = Path(__file__).parent
-Path(__file__).unlink()
-# 头图是模板自己的，新插件换成自己的再加回来
+done = [Path(__file__), root / ".github/workflows/rename.yml"]  # 只在改名时用，最后删掉
+listed = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=root, capture_output=True, text=True)
+if listed.returncode:
+    sys.exit("这里不是 git 仓库，先运行 git init，再来一次")
+# 头图和前半截说明是模板自己的，新插件画好自己的头图再加回来
 (root / "docs/banner.svg").unlink()
 readme = root / "README.md"
-readme.write_text(readme.read_text("utf-8").split("\n\n", 1)[1], "utf-8")
-files = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=root, capture_output=True, text=True, check=True).stdout.splitlines()
-for file in [root / f for f in files if not f.startswith("vendor/") and (root / f).is_file()]:
+readme.write_text(readme.read_text("utf-8").split("<!-- 新插件的说明从这里开始 -->\n\n", 1)[1], "utf-8")
+files = [root / f for f in listed.stdout.splitlines() if not f.startswith("vendor/") and root / f not in done]
+for file in [f for f in files if f.is_file()]:
     text = file.read_text("utf-8")
     text = text.replace("eavekit-example", f"eavekit-{dash}").replace("examplePlugin", f"{kind[0].lower()}{kind[1:]}Plugin")
     file.write_text(text.replace("example", name).replace("Example", kind).replace("示例", title), "utf-8")
 (root / "eavekit_example").rename(root / f"eavekit_{name}")
 (root / "tests/test_example.py").rename(root / f"tests/test_{name}.py")
+for file in done:
+    file.unlink()
 print(f"换好了。接着：\n  pip install vendor/*.whl && pip install --find-links vendor -e '.[dev]' && pytest\n  仓库叫 eavekit-plugin-{dash}，加上标签 eavekit-plugin")

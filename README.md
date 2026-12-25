@@ -1,10 +1,113 @@
 <img src="docs/banner.svg" width="100%" alt="插件模板：新插件，从这里搬进来">
 
+# 插件模板
+
+新插件，从这里搬进来。表、接口、权限、设置、定时任务、测试和发版都摆好了，换上你自己的就能住。
+
+## 三步搬家
+
+1. 点右上角的 **Use this template**，新仓库叫 `eavekit-plugin-短名`，打上标签 `eavekit-plugin`，克隆下来。
+2. 换成自己的名字。短名只用小写字母、数字和下划线，发布后不能改：
+
+   ```bash
+   python rename.py drinks 茶水间
+   ```
+
+3. 装好，测一遍：
+
+   ```bash
+   pip install vendor/*.whl
+   pip install --find-links vendor -e '.[dev]'
+   pytest && (cd web && node --test)
+   ```
+
+接着照[怎么写一个插件](https://github.com/eavekit/eavekit/blob/main/docs/write-a-plugin.md)往下盖。
+
+## 屋里的摆设
+
+```text
+README.md           介绍和说明，就这一份
+pyproject.toml      名字、版本、依赖
+eavekit_example/    后端，图标 icon.svg 也放这里
+web/                前端
+tests/              测试，带着一个假站点
+docs/               头图，和 README 放不下的长文
+vendor/             框架的安装包
+.github/workflows/  引用公用的检查
+```
+
+下面是一份写好的说明，改名以后就成了你的 `README.md`，写法见[插件的说明怎么写](https://github.com/eavekit/eavekit/blob/main/docs/plugin-readme.md)。
+
+<!-- 新插件的说明从这里开始 -->
+
 # 示例
 
-屋檐 EaveKit 的一个插件。做什么、怎么装、有哪些设置，都在 [eavekit_example/README.md](eavekit_example/README.md)。
+一句话的小本子，给新插件当样板。
 
-## 开发
+## 做什么
+
+- 随手记一条短的，列出来看
+- 记满了会说一声，不会悄悄丢掉
+- 空的每小时自己清掉
+
+不做的：分类、附件、分享。
+
+## 安装和开关
+
+```bash
+pip install vendor/*.whl
+```
+
+```python
+kit = Kit(Site(), [Example()])
+```
+
+需要协议 0.1，数据库用 SQLite 或 PostgreSQL 都行，不用参数。
+
+不要它：从清单里去掉，重启。
+
+## 依赖
+
+没有。
+
+## 设置
+
+| 键 | 名字 | 默认 | 说明 |
+|---|---|---|---|
+| `example_max` | 最多几条 | 100 | 到了就不能再写 |
+
+## 权限
+
+| 键 | 能做什么 | 建议给谁 |
+|---|---|---|
+| `example:edit` | 写示例 | 普通成员 |
+
+## 接口
+
+| 接口 | 谁能调 | 做什么 |
+|---|---|---|
+| `GET /example` | 登录 | 列出来 |
+| `POST /example` | `example:edit` | 写一条，满了回 409 |
+
+## 数据表
+
+| 表 | 存什么 | 有没有个人信息 |
+|---|---|---|
+| `example_items` | 内容、谁写的 | 有，内容是人写的 |
+
+每小时清掉空的。
+
+## 停用和移除
+
+去掉插件后表还在，重新装上照常用。不再要了，先备份，再删 `example_items` 表和 `plugin_migrations` 里以 `example:` 开头的记录。
+
+## 升级记录
+
+### 0.1.0
+
+第一版，没有升级步骤。
+
+## 动手改
 
 ```bash
 pip install vendor/*.whl
@@ -12,23 +115,10 @@ pip install --find-links vendor -e '.[dev]'
 pytest && (cd web && node --test)
 ```
 
-换成 PostgreSQL 测，会清空那个库的 `public`，只能指向空库：
+换成 PostgreSQL 再测一遍。它会清空那个库的 `public`，只能指向空库：
 
 ```bash
 EAVEKIT_TEST_DB=postgresql+psycopg://用户:密码@127.0.0.1/空库 pytest
 ```
 
-框架的安装包在 `vendor/`，换新版就换掉这个文件。`pyproject.toml` 里写的是范围，用到了新版才有的东西再改下限。先装 `vendor/` 里的，免得装到外面同名的包。
-
-## 图标
-
-放在后端包里，和 `__init__.py` 同级，叫 `icon.svg`，可以没有。画法和现成的一套在框架仓库的 `docs/icons.md`，测试会检查。
-
-## 发版
-
-1. 改四处版本：`pyproject.toml`、插件类里的 `version`、`web/package.json`、说明里的升级记录。测试会核对。
-2. 合并以后打标签：`git tag v0.1.0 && git push origin v0.1.0`。
-3. 自动检查会打包并发到这个仓库的 Releases，里面有后端、前端两个安装包和哈希。
-4. 站点把安装包放进自己的 `vendor/`，写死版本和哈希。
-
-自动检查用的是框架仓库里公用的那一份，不要在这里另写。
+[怎么测](https://github.com/eavekit/eavekit/blob/main/docs/test-a-plugin.md) · [怎么发版](https://github.com/eavekit/eavekit/blob/main/docs/release.md)
