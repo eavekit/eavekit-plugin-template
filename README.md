@@ -7,6 +7,7 @@
 ## 开发
 
 ```bash
+pip install vendor/*.whl
 pip install --find-links vendor -e '.[dev]'
 pytest && (cd web && node --test)
 ```
@@ -17,7 +18,11 @@ pytest && (cd web && node --test)
 EAVEKIT_TEST_DB=postgresql+psycopg://用户:密码@127.0.0.1/空库 pytest
 ```
 
-框架的安装包在 `vendor/`，换新版就换掉这个文件，再改 `pyproject.toml` 里的版本。
+框架的安装包在 `vendor/`，换新版就换掉这个文件。`pyproject.toml` 里写的是范围，用到了新版才有的东西再改下限。先装 `vendor/` 里的，免得装到外面同名的包。
+
+## 图标
+
+放在后端包里，和 `__init__.py` 同级，叫 `icon.svg`，可以没有。画法和现成的一套在框架仓库的 `docs/icons.md`，测试会检查。
 
 ## 发版
 
