@@ -14,6 +14,10 @@ if not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", name) or name == "example":
 kind, dash = "".join(p.title() for p in name.split("_")), name.replace("_", "-")
 root = Path(__file__).parent
 Path(__file__).unlink()
+# 头图是模板自己的，新插件换成自己的再加回来
+(root / "docs/banner.svg").unlink()
+readme = root / "README.md"
+readme.write_text(readme.read_text("utf-8").split("\n\n", 1)[1], "utf-8")
 files = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=root, capture_output=True, text=True, check=True).stdout.splitlines()
 for file in [root / f for f in files if not f.startswith("vendor/") and (root / f).is_file()]:
     text = file.read_text("utf-8")
