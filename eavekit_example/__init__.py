@@ -29,7 +29,7 @@ class Example(Plugin):
             return {"rows": service.rows(db)}
 
         @api.post("")
-        def add(text: str = Body(embed=True), me=host.user("example:edit"), db=host.db()):
+        def add(text: str = Body(embed=True, min_length=1, max_length=store.LONGEST), me=host.user("example:edit"), db=host.db()):
             new = service.add(db, me.id, text, host.setting("example_max"))
             db.commit()
             return {"id": new}

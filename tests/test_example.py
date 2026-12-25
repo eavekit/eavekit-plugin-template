@@ -23,6 +23,14 @@ def test_full(client, site):
     assert got.status_code == 409 and "最多 1 条" in got.json()["detail"]
 
 
+def test_too_long_is_refused(client, kit, site):
+    """不悄悄截断。别的插件直接调函数也一样。"""
+    assert client.post("/example", json={"text": "长" * 200}).status_code == 200
+    assert {client.post("/example", json={"text": t}).status_code for t in ("", "长" * 201)} == {422}
+    with site.session() as db, pytest.raises(Refuse, match="200"):
+        service.add(db, 1, "长" * 201, 9)
+
+
 def test_trim(kit, site):
     with site.session() as db:
         service.add(db, 1, "", 9)

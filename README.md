@@ -87,7 +87,7 @@ kit = Kit(Site(), [Example()])
 | 接口 | 谁能调 | 做什么 |
 |---|---|---|
 | `GET /example` | 登录 | 列出来 |
-| `POST /example` | `example:edit` | 写一条，满了回 409 |
+| `POST /example` | `example:edit` | 写一条，内容放在请求体的 `text`，最多 200 字，满了回 409 |
 
 ## 数据表
 
