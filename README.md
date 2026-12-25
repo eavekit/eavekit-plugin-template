@@ -30,7 +30,7 @@ README.md           介绍和说明，就这一份
 pyproject.toml      名字、版本、依赖
 eavekit_example/    后端，图标 icon.svg 也放这里
 web/                前端
-tests/              测试，带着一个假站点
+tests/              测试，照着改，假站点由框架带着
 docs/               头图，和 README 放不下的长文
 vendor/             框架的安装包
 .github/workflows/  引用公用的检查
@@ -99,7 +99,7 @@ kit = Kit(Site(), [Example()])
 
 ## 停用和移除
 
-去掉插件后表还在，重新装上照常用。不再要了，先备份，再删 `example_items` 表和 `plugin_migrations` 里以 `example:` 开头的记录。
+去掉插件后表还在，重新装上照常用。不再要了，先备份，再删 `example_items` 表。
 
 ## 升级记录
 
