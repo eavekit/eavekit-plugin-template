@@ -25,4 +25,4 @@ for file in [root / f for f in files if not f.startswith("vendor/") and (root / 
     file.write_text(text.replace("example", name).replace("Example", kind).replace("示例", title), "utf-8")
 (root / "eavekit_example").rename(root / f"eavekit_{name}")
 (root / "tests/test_example.py").rename(root / f"tests/test_{name}.py")
-print(f"换好了。接着：\n  pip install vendor/*.whl && pip install --find-links vendor -e '.[dev]' && pytest\n  仓库叫 plugin-{dash}，加上标签 eavekit-plugin")
+print(f"换好了。接着：\n  pip install vendor/*.whl && pip install --find-links vendor -e '.[dev]' && pytest\n  仓库叫 eavekit-plugin-{dash}，加上标签 eavekit-plugin")
