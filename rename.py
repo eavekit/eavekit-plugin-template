@@ -23,7 +23,7 @@ if listed.returncode:
 (root / "docs/banner.svg").unlink(missing_ok=True)
 readme = root / "README.md"
 readme.write_text(readme.read_text("utf-8").split("<!-- 新插件的说明从这里开始 -->\n\n", 1)[-1], "utf-8")
-files = [root / f for f in listed.stdout.splitlines() if not f.startswith("vendor/") and root / f not in done]
+files = [root / f for f in listed.stdout.splitlines() if not f.startswith("vendor/") and not f.endswith("LICENSE") and root / f not in done]
 for file in [f for f in files if f.is_file()]:
     text = file.read_text("utf-8")
     text = text.replace("eavekit-example", f"eavekit-{dash}").replace("examplePlugin", f"{kind[0].lower()}{kind[1:]}Plugin")
