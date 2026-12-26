@@ -64,7 +64,7 @@ pip install vendor/*.whl
 kit = Kit(Site(), [Example()])
 ```
 
-需要协议 0.1，数据库用 SQLite 或 PostgreSQL 都行，不用参数。
+要协议 0.1、框架 0.1.25。数据库用 SQLite、PostgreSQL、MySQL 8 或 MariaDB 都行，不用参数。
 
 不要它：从清单里去掉，重启。
 
@@ -76,13 +76,13 @@ kit = Kit(Site(), [Example()])
 
 | 键 | 名字 | 默认 | 说明 |
 |---|---|---|---|
-| `example_max` | 最多几条 | 100 | 到了就不能再写 |
+| `example_max` | 最大条数 | 100 | 达到后不能再添加，0 到 10000 |
 
 ## 权限
 
 | 键 | 能做什么 | 建议给谁 |
 |---|---|---|
-| `example:edit` | 写示例 | 普通成员 |
+| `example:edit` | 添加示例 | 普通成员 |
 
 ## 接口
 
@@ -117,10 +117,11 @@ pip install --find-links vendor -e '.[dev]'
 pytest && (cd web && node --test)
 ```
 
-换成 PostgreSQL 再测一遍。它会清空那个库的 `public`，只能指向空库：
+换成 PostgreSQL、MySQL 再测一遍。它会清空那个库，只能指向空库：
 
 ```bash
 EAVEKIT_TEST_DB=postgresql+psycopg://用户:密码@127.0.0.1/空库 pytest
+EAVEKIT_TEST_DB="mysql+pymysql://用户:密码@127.0.0.1/空库?charset=utf8mb4" pytest
 ```
 
 [怎么测](https://github.com/eavekit/eavekit/blob/main/docs/test-a-plugin.md) · [怎么发版](https://github.com/eavekit/eavekit/blob/main/docs/release.md)

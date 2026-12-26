@@ -1,6 +1,8 @@
 """每个插件都要过的，一般不用改。"""
 
+import ast
 import json
+import re
 import tomllib
 from importlib.metadata import entry_points
 from pathlib import Path
@@ -21,6 +23,34 @@ def test_same_version_everywhere():
     assert tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]["version"] == f"{here}+eave"
     assert json.loads((ROOT / "web/package.json").read_text("utf-8"))["version"] == here
     assert f"protocol: '{Example.protocol}'" in (ROOT / "web/index.js").read_text("utf-8")
+
+
+def test_web_package_has_every_file():
+    """源码里跑测试发现不了漏掉的：用到的每个文件都要写进 files，不然装上后打不了包。页面只能引用站点给的两个包。"""
+    told, used = json.loads((ROOT / "web/package.json").read_text("utf-8")), set()
+    ways = told["exports"]
+    todo = [x.removeprefix("./") for x in ([ways] if isinstance(ways, str) else ways.values())]
+    while todo:
+        if (name := todo.pop()) not in used:
+            used.add(name)
+            code = (ROOT / "web" / name).read_text("utf-8")
+            todo += re.findall(r"""['"]\./([^'"]+)['"]""", code)
+            assert set(re.findall(r"""from ['"]([^.'"][^'"]*)['"]""", code)) <= {"vue", "eavekit-web"}
+    assert used == set(told["files"])
+
+
+def test_says_what_it_needs():
+    """后台安装和打包时不运行代码就要读得到，所以这几样都得直接写成文字。"""
+    code = ast.parse((ROOT / "eavekit_example/__init__.py").read_text("utf-8")).body
+    (body,) = [c.body for c in code if isinstance(c, ast.ClassDef) and c.name == "Example"]
+    told = {a.targets[0].id: a.value for a in body if isinstance(a, ast.Assign)}
+    assert re.fullmatch(r"[\w.-]+/[\w.-]+", ast.literal_eval(told["project"]))
+    assert all(ast.literal_eval(told[k]) for k in ("depends", "suggests", "essential") if k in told)
+
+
+def test_numbers_have_limits():
+    """数字设置都要有范围，不然设置页能存下让插件出错的值。"""
+    assert all(s.least is not None and s.most is not None for s in Example.settings if type(s.default) is int)
 
 
 def test_can_be_made_without_arguments():
