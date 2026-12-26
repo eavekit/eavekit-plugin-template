@@ -23,9 +23,14 @@ if listed.returncode:
 (root / "docs/banner.svg").unlink(missing_ok=True)
 readme = root / "README.md"
 readme.write_text(readme.read_text("utf-8").split("<!-- 新插件的说明从这里开始 -->\n\n", 1)[-1], "utf-8")
+# 仓库在谁名下，从 git 的 origin 看。看不出来就先留着，最后说一声
+where = subprocess.run(["git", "remote", "get-url", "origin"], cwd=root, capture_output=True, text=True).stdout.strip()
+owner = (re.search(r"[/:]([\w.-]+)/[\w.-]+?/?$", where) or [None, None])[1]
 files = [root / f for f in listed.stdout.splitlines() if not f.startswith("vendor/") and not f.endswith("LICENSE") and root / f not in done]
 for file in [f for f in files if f.is_file()]:
     text = file.read_text("utf-8")
+    text = text.replace("eavekit/eavekit-plugin-example", f"{owner or 'eavekit'}/eavekit-plugin-{dash}")
+    text = text.replace("  # 账号/仓库名，换成你自己的\n", "\n" if owner else "  # 账号/仓库名，换成你自己的\n")
     text = text.replace("eavekit-example", f"eavekit-{dash}").replace("examplePlugin", f"{kind[0].lower()}{kind[1:]}Plugin")
     file.write_text(text.replace("example", name).replace("Example", kind).replace("示例", title), "utf-8")
 for old, new in (("eavekit_example", f"eavekit_{name}"), ("tests/test_example.py", f"tests/test_{name}.py")):
@@ -34,3 +39,5 @@ for old, new in (("eavekit_example", f"eavekit_{name}"), ("tests/test_example.py
 for file in reversed(done):  # 自己最后删
     file.unlink(missing_ok=True)
 print(f"换好了。接着：\n  pip install vendor/*.whl && pip install --find-links vendor -e '.[dev]' && pytest\n  仓库叫 eavekit-plugin-{dash}，加上标签 eavekit-plugin")
+if not owner:
+    print("  看不出仓库在谁名下，自己把 project 里的账号改对")
