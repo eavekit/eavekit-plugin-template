@@ -38,6 +38,8 @@ vendor/             框架的安装包
 
 下面是一份写好的说明，改名以后就成了你的 `README.md`，写法见[插件的说明怎么写](https://github.com/eavekit/eavekit/blob/main/docs/plugin-readme.md)。
 
+许可证：[Apache-2.0](LICENSE)。用模板建出来的插件归你，许可证自己选：换掉或删掉两份 `LICENSE`，再改 `pyproject.toml` 和 `web/package.json` 里的 `license`。
+
 <!-- 新插件的说明从这里开始 -->
 
 # 示例
