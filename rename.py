@@ -29,7 +29,8 @@ owner = (re.search(r"[/:]([\w.-]+)/[\w.-]+?/?$", where) or [None, None])[1]
 files = [root / f for f in listed.stdout.splitlines() if not f.startswith("vendor/") and not f.endswith("LICENSE") and root / f not in done]
 for file in [f for f in files if f.is_file()]:
     text = file.read_text("utf-8")
-    text = text.replace("eavekit/eavekit-plugin-example", f"{owner or 'eavekit'}/eavekit-plugin-{dash}")
+    for slash in ("/", "%2F"):  # 后一种在徽标的地址里
+        text = text.replace(f"eavekit{slash}eavekit-plugin-example", f"{owner or 'eavekit'}{slash}eavekit-plugin-{dash}")
     text = text.replace("  # 账号/仓库名，换成你自己的\n", "\n" if owner else "  # 账号/仓库名，换成你自己的\n")
     text = text.replace("eavekit-example", f"eavekit-{dash}").replace("examplePlugin", f"{kind[0].lower()}{kind[1:]}Plugin")
     file.write_text(text.replace("example", name).replace("Example", kind).replace("示例", title), "utf-8")
