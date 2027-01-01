@@ -1,5 +1,5 @@
 import pytest
-from eavekit import Refuse, check
+from eavekit import Refuse, check, i18n
 
 from eavekit_example import service
 
@@ -22,6 +22,17 @@ def test_full(lab):
     me.post("/example", json={"text": "一"})
     got = me.post("/example", json={"text": "二"})
     assert got.status_code == 409 and "最多 1 条" in got.json()["detail"]
+
+
+def test_in_english(lab):
+    """同一个接口按请求头换语言。站点没开英文时仍是中文。"""
+    lab.site.stored["example_max"] = 0
+    me = lab.client("example:edit")
+    ask = {"json": {"text": "a"}, "headers": {"accept-language": "en-US,en;q=0.9"}}
+    assert "最多 0 条" in me.post("/example", **ask).json()["detail"]
+    lab.site.languages = ("zh-CN", "en")
+    assert me.post("/example", **ask).json()["detail"] == "The limit of 0 has been reached. Delete some items first."
+    assert [i18n.local(x.name, "en") for x in lab.kit.settings] == ["Maximum items"]
 
 
 def test_too_long_is_refused(lab):

@@ -35,12 +35,27 @@ README.md           介绍和说明
 CHANGELOG.md        更新日志，发版时作为发布说明
 pyproject.toml      名称、版本、依赖
 eavekit_example/    后端，图标 icon.svg 也放在这里
+  locales/          后端的文字，zh-CN.json 和 en.json
 web/                前端
+  locales/          前端的文字，同样两份
 tests/              测试，在此基础上修改，测试用的站点由框架提供
 docs/               头图和不适合放进 README 的长文
 vendor/             框架的安装包
 .github/workflows/  引用公用的检查
 ```
+
+## 多语言
+
+界面文字不写在代码里，放在 `locales/zh-CN.json` 和 `locales/en.json`，代码只写键，格式为 ICU MessageFormat：
+
+| 位置 | 写法 |
+|---|---|
+| 后端 | `T("list.full", most=100)`，`T` 在 `eavekit_example/text.py` |
+| 前端 | `t('list.count', { n: 3 })`，`t` 由 `web/text.js` 提供 |
+
+`pytest` 会检查两种语言的键和参数是否一致、代码用到的键是否都有、是否有遗漏的中文。不需要翻译的中文，在行末注明原因，例如 `# i18n: 存进数据库的值`。规则见[协议第 3 节](https://github.com/eavekit/eavekit/blob/main/protocol/plugin.md#多语言试用)。
+
+运行 `rename.py` 后，英文名默认由短名转换而来，在两份 `en.json` 中改为合适的名称。
 
 下方是一份写好的插件说明，运行 `rename.py` 后成为新插件的 `README.md`，写法见[插件说明的写法](https://github.com/eavekit/eavekit/blob/main/docs/plugin-readme.md)。徽标中的仓库地址会一并替换。徽标服务无法读取私有仓库，私有仓库的写法见[徽标](https://github.com/eavekit/eavekit/blob/main/docs/plugin-readme.md#徽标)。
 
@@ -67,12 +82,13 @@ vendor/             框架的安装包
 - 添加和查看简短条目。
 - 达到数量上限时提示，不会丢弃内容。
 - 每小时自动清理空条目。
+- 界面支持简体中文和英文。
 
 不支持：分类、附件、分享。
 
 ## 安装和开关
 
-需要协议 0.1、框架 0.1.25，支持 SQLite、PostgreSQL、MySQL 和 MariaDB，创建插件时无需参数。
+需要协议 0.1、框架 0.1.32，支持 SQLite、PostgreSQL、MySQL 和 MariaDB，创建插件时无需参数。
 
 ```bash
 pip install vendor/*.whl

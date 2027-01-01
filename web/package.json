@@ -4,8 +4,8 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "exports": "./index.js",
-  "files": ["index.js"],
-  "peerDependencies": { "vue": "^3.5.0", "eavekit-web": "^0.1.13" },
+  "exports": { ".": "./index.js", "./page.js": "./page.js" },
+  "files": ["index.js", "page.js", "text.js", "locales"],
+  "peerDependencies": { "vue": "^3.5.0", "eavekit-web": "^0.1.32" },
   "scripts": { "test": "node --test" }
 }
