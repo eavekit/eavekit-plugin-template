@@ -56,7 +56,7 @@ Text on the page isn't written in the code. It's in `locales/zh-CN.json` and `lo
 | Back end | `T("list.full", most=100)`, with `T` in `eavekit_example/text.py` |
 | Front end | `t('list.count', { n: 3 })`, with `t` from `web/text.js` |
 
-`pytest` checks that both languages have the same keys and parameters, that every key used in the code exists, and that no Chinese text was left in the code. If some Chinese shouldn't be translated, give the reason at the end of the line, for example `# i18n: value stored in the database`. For the rules, see [section 3 of the protocol](https://github.com/eavekit/eavekit/blob/main/protocol/plugin.md#多语言试用) (Chinese).
+`pytest` checks that both languages have the same keys and parameters, that every key used in the code exists, and that no Chinese text was left in the code. If some Chinese shouldn't be translated, give the reason at the end of the line, for example `# i18n: value stored in the database`. For the rules, see [section 3 of the protocol](https://github.com/eavekit/eavekit/blob/main/protocol/en/plugin.md#languages-trial).
 
 After you run `rename.py`, the English name comes from the short name. Change it to a suitable one in both `en.json` files and in `README.en.md`.
 
