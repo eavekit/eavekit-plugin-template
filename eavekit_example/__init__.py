@@ -1,10 +1,11 @@
-"""示例插件：记几条短便签。声明和接线放这里，表在 store.py，做事的函数在 service.py。"""
+"""示例插件：记几条短便签。声明和接线放这里，表在 store.py，做事的函数在 service.py，文字在 locales/。"""
 
 from eavekit import Permission, Plugin, Setting, Task
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import service, store
+from .text import T
 
 
 class ItemIn(BaseModel):
@@ -15,15 +16,15 @@ class ItemIn(BaseModel):
 
 class Example(Plugin):
     name = "example"
-    title = "示例"
+    title = "示例"  # 打包工具读源码，这里直接写中文，和 locales/zh-CN.json 的 plugin.title 一样
     tags = ("工具",)
     protocol = "0.1"
     version = "0.1.0"
     project = "eavekit/eavekit-plugin-example"  # 账号/仓库名，换成你自己的
     metadata = store.meta
-    permissions = (Permission("example:edit", "添加示例", "示例"),)
-    settings = (Setting("example_max", "最大条数", 100, "达到后不能再添加，0 到 10000", least=0, most=10_000),)
-    tasks = (Task("清理空的示例", "trim", minutes=60),)
+    permissions = (Permission("example:edit", T("perm.edit"), T("plugin.title")),)
+    settings = (Setting("example_max", T("setting.max"), 100, T("setting.max.help"), least=0, most=10_000),)
+    tasks = (Task("清理空的示例", "trim", minutes=60, title=T("task.trim")),)
 
     def trim(self, db):
         service.trim(db)

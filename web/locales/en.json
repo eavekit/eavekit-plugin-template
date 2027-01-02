@@ -1,0 +1,11 @@
+{
+  "page.title": "Example",
+  "list.empty": "Nothing here yet",
+  "list.count": "{n, plural, one {# item} other {# items}}",
+  "list.loading": "Loading",
+  "form.text": "Text",
+  "form.hint": "Up to {most, plural, one {# character} other {# characters}}",
+  "form.add": "Add",
+  "form.added": "Added",
+  "retry": "Retry"
+}

@@ -4,6 +4,7 @@ from eavekit import Refuse
 from sqlalchemy import delete, func, insert, select
 
 from .store import LONGEST, items
+from .text import T
 
 
 def rows(db) -> list[dict]:
@@ -12,9 +13,9 @@ def rows(db) -> list[dict]:
 
 def add(db, owner: int, text: str, most: int) -> int:
     if len(text) > LONGEST:  # 别的插件也会直接调，不能只靠接口拦
-        raise Refuse(f"最多 {LONGEST} 个字", 422)
+        raise Refuse(T("text.long", most=LONGEST), 422)
     if db.scalar(select(func.count()).select_from(items)) >= most:
-        raise Refuse(f"最多 {most} 条，请先删除部分内容", 409)
+        raise Refuse(T("list.full", most=most), 409)
     return db.execute(insert(items).values(owner=owner, text=text)).inserted_primary_key[0]
 
 

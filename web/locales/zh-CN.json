@@ -1,0 +1,11 @@
+{
+  "page.title": "示例",
+  "list.empty": "还没有内容",
+  "list.count": "{n, number} 条",
+  "list.loading": "正在加载",
+  "form.text": "内容",
+  "form.hint": "最多 {most} 个字",
+  "form.add": "添加",
+  "form.added": "已添加",
+  "retry": "重试"
+}

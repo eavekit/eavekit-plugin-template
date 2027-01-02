@@ -1,0 +1,9 @@
+{
+  "plugin.title": "示例",
+  "perm.edit": "添加示例",
+  "setting.max": "最大条数",
+  "setting.max.help": "达到后不能再添加，0 到 10000",
+  "task.trim": "清理空的示例",
+  "text.long": "最多 {most} 个字",
+  "list.full": "最多 {most} 条，请先删除部分内容"
+}
