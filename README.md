@@ -2,6 +2,8 @@
 
 # 插件模板
 
+简体中文 | [English](README.en.md)
+
 [![测试](https://img.shields.io/github/actions/workflow/status/eavekit/eavekit-plugin-template/check.yml?event=pull_request&label=%E6%B5%8B%E8%AF%95)](https://github.com/eavekit/eavekit-plugin-template/actions/workflows/check.yml)
 [![框架](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Feavekit%2Feavekit-plugin-template%2Fmain%2Fpyproject.toml&search=eavekit%3E%3D%28%5B0-9.%5D%2B%29&replace=%E2%89%A5%20$1&label=%E6%A1%86%E6%9E%B6&color=blue)](https://github.com/eavekit/eavekit/releases)
 [![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Feavekit%2Feavekit-plugin-template%2Fmain%2Fpyproject.toml&label=Python)](https://www.python.org/downloads/)
@@ -32,6 +34,7 @@
 
 ```text
 README.md           介绍和说明
+README.en.md        英文说明。不需要时删除，并删去 README.md 中的链接
 CHANGELOG.md        更新日志，发版时作为发布说明
 pyproject.toml      名称、版本、依赖
 eavekit_example/    后端，图标 icon.svg 也放在这里
@@ -55,7 +58,7 @@ vendor/             框架的安装包
 
 `pytest` 会检查两种语言的键和参数是否一致、代码用到的键是否都有、是否有遗漏的中文。不需要翻译的中文，在行末注明原因，例如 `# i18n: 存进数据库的值`。规则见[协议第 3 节](https://github.com/eavekit/eavekit/blob/main/protocol/plugin.md#多语言试用)。
 
-运行 `rename.py` 后，英文名默认由短名转换而来，在两份 `en.json` 中改为合适的名称。
+运行 `rename.py` 后，英文名默认由短名转换而来，在两份 `en.json` 和 `README.en.md` 中改为合适的名称。
 
 下方是一份写好的插件说明，运行 `rename.py` 后成为新插件的 `README.md`，写法见[插件说明的写法](https://github.com/eavekit/eavekit/blob/main/docs/plugin-readme.md)。徽标中的仓库地址会一并替换。徽标服务无法读取私有仓库，私有仓库的写法见[徽标](https://github.com/eavekit/eavekit/blob/main/docs/plugin-readme.md#徽标)。
 
@@ -68,6 +71,8 @@ vendor/             框架的安装包
 <!-- 新插件的说明从这里开始 -->
 
 # 示例
+
+简体中文 | [English](README.en.md)
 
 [![版本](https://img.shields.io/github/v/release/eavekit/eavekit-plugin-example?label=%E7%89%88%E6%9C%AC)](https://github.com/eavekit/eavekit-plugin-example/releases/latest)
 [![测试](https://img.shields.io/github/actions/workflow/status/eavekit/eavekit-plugin-example/check.yml?event=pull_request&label=%E6%B5%8B%E8%AF%95)](https://github.com/eavekit/eavekit-plugin-example/actions/workflows/check.yml)
