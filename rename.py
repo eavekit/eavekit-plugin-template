@@ -21,8 +21,9 @@ if listed.returncode:
     sys.exit("这里不是 git 仓库，先运行 git init，再来一次")
 # 头图和前半截说明是模板自己的，新插件画好自己的头图再加回来
 (root / "docs/banner.svg").unlink(missing_ok=True)
-readme = root / "README.md"
-readme.write_text(readme.read_text("utf-8").split("<!-- 新插件的说明从这里开始 -->\n\n", 1)[-1], "utf-8")
+for page, mark in (("README.md", "新插件的说明从这里开始"), ("README.en.md", "The new plugin's README starts here")):
+    readme = root / page
+    readme.write_text(readme.read_text("utf-8").split(f"<!-- {mark} -->\n\n", 1)[-1], "utf-8")
 # 仓库在谁名下，从 git 的 origin 看。看不出来就先留着，最后说一声
 where = subprocess.run(["git", "remote", "get-url", "origin"], cwd=root, capture_output=True, text=True).stdout.strip()
 owner = (re.search(r"[/:]([\w.-]+)/[\w.-]+?/?$", where) or [None, None])[1]
